@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2048 - 2 Player Battle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="title-section">
+        <h1 class="title">2048</h1>
+        <p class="subtitle">2 Player Battle — <strong>highest merge wins!</strong></p>
+      </div>
+    </div>
+
+    <!-- Shared Stats -->
+    <div class="shared-stats">
+      <div class="moves-counter">
+        <span class="moves-label">Moves</span>
+        <span class="moves-value" id="total-moves">0 / 100</span>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ambient-particles" id="ambient-particles"></div>
+
+    <!-- Boards Row -->
+    <div class="boards-row">
+
+      <!-- Player 1 -->
+      <div class="player-side player-one">
+        <div class="player-header">
+          <div class="player-name p1">Player 1</div>
+          <span class="player-controls">W A S D</span>
+          <div class="player-stats">
+            <div class="stat">
+              <span class="stat-label">Highest</span>
+              <span class="stat-value" id="p1-highest">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Score</span>
+              <span class="stat-value" id="p1-score">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Moves</span>
+              <span class="stat-value" id="p1-moves">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Time</span>
+              <span class="stat-value" id="p1-time">0:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="game-container" id="p1-game-container">
+          <div id="p1-board" class="game-board">
+            <div class="grid-background">
+              <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+              <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+              <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+              <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+            </div>
+            <div id="p1-tiles" class="tile-container"></div>
+            <div id="p1-effects" class="effects-container"></div>
+          </div>
+          <div id="p1-overlay" class="player-overlay hidden">
+            <span class="overlay-text">Stuck!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VS Divider -->
+      <div class="vs-divider">
+        <span class="vs-text">VS</span>
+      </div>
+
+      <!-- Player 2 -->
+      <div class="player-side player-two">
+        <div class="player-header">
+          <div class="player-name p2">Player 2</div>
+          <span class="player-controls">↑ ← ↓ →</span>
+          <div class="player-stats">
+            <div class="stat">
+              <span class="stat-label">Highest</span>
+              <span class="stat-value" id="p2-highest">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Score</span>
+              <span class="stat-value" id="p2-score">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Moves</span>
+              <span class="stat-value" id="p2-moves">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Time</span>
+              <span class="stat-value" id="p2-time">0:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="game-container" id="p2-game-container">
+          <div id="p2-board" class="game-board">
+            <div class="grid-background">
+              <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+              <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+              <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+              <div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div><div class="grid-cell"></div>
+            </div>
+            <div id="p2-tiles" class="tile-container"></div>
+            <div id="p2-effects" class="effects-container"></div>
+          </div>
+          <div id="p2-overlay" class="player-overlay hidden">
+            <span class="overlay-text">Stuck!</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-row">
+      <button id="new-game-btn" class="btn">New Game</button>
+      <button id="mute-btn" class="btn btn-small">🔊 Sound</button>
+    </div>
+
+    <!-- Result Overlay -->
+    <div id="result-overlay" class="result-overlay hidden">
+      <div class="result-content">
+        <h2 class="result-title" id="result-title">Game Over!</h2>
+        <div class="result-players">
+          <div class="result-player">
+            <div class="result-name p1">Player 1</div>
+            <div class="result-val" id="result-p1-val">0</div>
+          </div>
+          <div class="result-vs">vs</div>
+          <div class="result-player">
+            <div class="result-name p2">Player 2</div>
+            <div class="result-val" id="result-p2-val">0</div>
+          </div>
+        </div>
+        <p class="result-stats" id="result-stats"></p>
+        <button id="result-btn" class="btn btn-large">Play Again</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>P1: <strong>W</strong> Up · <strong>A</strong> Left · <strong>S</strong> Down · <strong>D</strong> Right &nbsp;|&nbsp; P2: Arrow keys</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
